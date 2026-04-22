@@ -1,0 +1,33 @@
+{{ $s := site.GetPage "/sections/expect" }}
+<section id="expect" class="bg-parchment text-brown py-24 px-6">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Section header -->
+    <div class="text-center mb-12">
+      <span class="stamp-label text-brown/60 border-brown/40">{{ $s.Params.stamp }}</span>
+      <div class="case-divider text-brown/30 mt-4"></div>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold text-brown mt-6">
+        {{ $s.Params.heading | markdownify }}
+      </h2>
+    </div>
+
+    <!-- Body copy -->
+    <div class="font-body text-brown/75 text-base leading-relaxed
+                [&>p]:mb-6
+                [&>p>strong]:font-heading [&>p>strong]:text-lg [&>p>strong]:font-bold [&>p>strong]:text-brown
+                [&>blockquote]:border-l-4 [&>blockquote]:border-amber [&>blockquote]:pl-6 [&>blockquote]:py-1 [&>blockquote]:my-6
+                [&>blockquote>p]:font-accent [&>blockquote>p]:italic [&>blockquote>p]:text-brown [&>blockquote>p]:text-lg">
+      {{ $s.Content }}
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-10">
+      <a href="{{ $s.Params.youtube_url }}" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-3 bg-amber hover:bg-gold text-brown font-bold font-body text-sm uppercase tracking-widest px-6 py-4 rounded transition-colors shadow-md">
+        {{ partial "icons/youtube.html" (dict "class" "w-5 h-5 shrink-0" "polygonFill" "#2D1A0E") }}
+        {{ $s.Params.cta }}
+      </a>
+    </div>
+
+  </div>
+</section>

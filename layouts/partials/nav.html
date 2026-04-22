@@ -1,0 +1,59 @@
+<nav class="sticky top-0 z-50 bg-espresso border-b border-gold/30">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#hero" class="group flex flex-col leading-tight">
+      <span class="font-heading text-xl font-bold text-cream group-hover:text-gold transition-colors">Josh Meador</span>
+      <span class="font-accent text-xs italic text-amber/80 tracking-widest">Comedy Mentalist</span>
+    </a>
+
+    <!-- Desktop social icons -->
+    <div class="hidden md:flex items-center gap-4">
+      <a href="{{ hugo.Data.social.instagram }}" aria-label="Instagram" class="text-cream/80 hover:text-amber transition-colors">
+        {{ partial "icons/instagram.html" (dict "class" "w-5 h-5") }}
+      </a>
+      <a href="{{ hugo.Data.social.youtube }}" aria-label="YouTube" class="text-cream/80 hover:text-amber transition-colors">
+        {{ partial "icons/youtube.html" (dict "class" "w-5 h-5 shrink-0" "polygonFill" "#1C0F0A") }}
+      </a>
+      <a href="{{ hugo.Data.social.facebook }}" aria-label="Facebook" class="text-cream/80 hover:text-amber transition-colors">
+        {{ partial "icons/facebook.html" (dict "class" "w-5 h-5") }}
+      </a>
+      <a href="{{ hugo.Data.social.linkedin }}" aria-label="LinkedIn" class="text-cream/80 hover:text-amber transition-colors">
+        {{ partial "icons/linkedin.html" (dict "class" "w-5 h-5") }}
+      </a>
+    </div>
+
+    <!-- Desktop nav links -->
+    <ul class="hidden md:flex items-center gap-8 text-sm tracking-wide">
+      <li><a href="#expect"   class="text-cream/70 hover:text-gold transition-colors uppercase font-body tracking-widest text-xs">What to Expect</a></li>
+      <li><a href="#formats"  class="text-cream/70 hover:text-gold transition-colors uppercase font-body tracking-widest text-xs">Shows</a></li>
+      <li><a href="#reviews"  class="text-cream/70 hover:text-gold transition-colors uppercase font-body tracking-widest text-xs">Reviews</a></li>
+      <li><a href="#schedule" class="text-cream/70 hover:text-gold transition-colors uppercase font-body tracking-widest text-xs">Schedule</a></li>
+      <li>
+        <a href="#contact" class="bg-amber hover:bg-gold text-brown font-bold px-4 py-2 rounded transition-colors uppercase text-xs tracking-widest">
+          Book Now
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile hamburger -->
+    <button id="nav-toggle" class="md:hidden text-cream/70 hover:text-gold transition-colors" aria-label="Toggle menu">
+      {{ partial "icons/hamburger.html" (dict "class" "w-6 h-6") }}
+    </button>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div id="mobile-menu" class="flex-col gap-0 md:hidden border-t border-gold/20">
+    <a href="#expect"   class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10" onclick="document.getElementById('mobile-menu').classList.remove('open')">What to Expect</a>
+    <a href="#formats"  class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10" onclick="document.getElementById('mobile-menu').classList.remove('open')">Shows</a>
+    <a href="#reviews"  class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10" onclick="document.getElementById('mobile-menu').classList.remove('open')">Reviews</a>
+    <a href="#schedule" class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10" onclick="document.getElementById('mobile-menu').classList.remove('open')">Schedule</a>
+    <a href="#contact"  class="block px-6 py-3 text-amber font-bold hover:text-gold transition-colors text-sm uppercase tracking-widest"                                     onclick="document.getElementById('mobile-menu').classList.remove('open')">Book Now</a>
+  </div>
+</nav>
+
+<script>
+  document.getElementById('nav-toggle').addEventListener('click', function() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+</script>

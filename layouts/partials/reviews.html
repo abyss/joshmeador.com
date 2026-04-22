@@ -1,0 +1,52 @@
+<section id="reviews" class="py-24 px-6" style="background: linear-gradient(135deg, #c4793a 0%, #8b4a1f 50%, #3d1f0a 100%);">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <span class="stamp-label text-cream/60 border-cream/40">Witness Testimony</span>
+      <div class="case-divider text-cream/30 mt-4"></div>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold text-cream mt-6">Client Reviews</h2>
+      <p class="font-body text-cream/70 mt-4 max-w-xl mx-auto">
+        {{ .Params.reviews_subheading }}
+      </p>
+    </div>
+
+    <!-- Review cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {{ range hugo.Data.reviews }}
+      <div class="case-card bg-espresso/80 backdrop-blur rounded-lg p-8 border border-gold/20 flex flex-col">
+
+        <!-- Quote mark -->
+        <div class="quote-mark text-cream font-heading leading-none mb-2" aria-hidden="true">&ldquo;</div>
+
+        <!-- Quote text -->
+        <p class="font-body text-cream/80 text-sm leading-relaxed italic flex-1">
+          {{ .quote }}
+        </p>
+
+        <!-- Stars -->
+        <div class="stars mt-4 text-sm" aria-label="{{ .stars }} out of 5 stars">
+          {{ range seq .stars }}★{{ end }}
+        </div>
+
+        <!-- Attribution -->
+        <div class="mt-4 pt-4 border-t border-gold/20">
+          <p class="font-heading font-bold text-cream text-sm">{{ .name }}</p>
+          <p class="font-accent italic text-amber/70 text-xs mt-1">{{ .event_type }}</p>
+        </div>
+
+      </div>
+      {{ end }}
+    </div>
+
+    <!-- Google reviews link -->
+    <div class="text-center mt-12">
+      <a href="{{ .Params.google_reviews_url }}" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 border border-cream/30 hover:border-cream text-cream/70 hover:text-cream font-body text-sm uppercase tracking-widest px-6 py-3 rounded transition-colors">
+      {{ partial "icons/google.html" (dict "class" "w-4 h-4") }}
+        Read All Reviews on Google
+      </a>
+    </div>
+
+  </div>
+</section>

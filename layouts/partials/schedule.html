@@ -1,0 +1,77 @@
+<section id="schedule" class="bg-darkbrown text-cream py-24 px-6">
+  <div class="max-w-4xl mx-auto">
+
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <span class="stamp-label text-gold/60 border-gold/40">Surveillance Log</span>
+      <div class="case-divider text-cream/20 mt-4"></div>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold text-cream mt-6">Catch Josh Live</h2>
+      <p class="font-body text-cream/60 mt-4 max-w-xl mx-auto">
+        {{ .Params.schedule_subheading }}
+      </p>
+    </div>
+
+    {{ if hugo.Data.schedule }}
+    <!-- Desktop table -->
+    <div class="hidden md:block border border-gold/20 rounded-lg overflow-hidden">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-brown/60 border-b border-gold/20">
+            <th class="font-accent italic text-gold/70 text-left px-6 py-4 font-normal tracking-widest text-xs uppercase">Date</th>
+            <th class="font-accent italic text-gold/70 text-left px-6 py-4 font-normal tracking-widest text-xs uppercase">Show</th>
+            <th class="font-accent italic text-gold/70 text-left px-6 py-4 font-normal tracking-widest text-xs uppercase">Venue</th>
+            <th class="font-accent italic text-gold/70 text-left px-6 py-4 font-normal tracking-widest text-xs uppercase">Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range hugo.Data.schedule }}
+          <tr class="schedule-row border-b border-gold/10 transition-colors">
+            <td class="px-6 py-4 font-body text-cream/80 whitespace-nowrap">{{ .date }}</td>
+            <td class="px-6 py-4 font-heading font-bold text-cream">{{ .label }}</td>
+            <td class="px-6 py-4 font-body text-cream/70">{{ .venue }} · {{ .city }} · {{ .time }}</td>
+            <td class="px-6 py-4">
+              {{ if .url }}
+              <a href="{{ .url }}" class="border border-amber text-amber hover:bg-amber hover:text-brown text-xs px-2 py-1 rounded font-body transition-colors inline-block">{{ .type }}</a>
+              {{ else }}
+              <span class="border border-gold/40 text-gold/70 text-xs px-2 py-1 rounded font-body">{{ .type }}</span>
+              {{ end }}
+            </td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="md:hidden space-y-4">
+      {{ range hugo.Data.schedule }}
+      <div class="bg-brown/30 border border-gold/20 rounded-lg px-6 py-5">
+        <div class="flex items-center justify-between mb-1">
+          <p class="font-accent italic text-amber/70 text-xs uppercase tracking-widest">{{ .date }} · {{ .time }}</p>
+          {{ if .url }}
+          <a href="{{ .url }}" class="border border-amber text-amber hover:bg-amber hover:text-brown text-xs px-2 py-1 rounded font-body transition-colors">{{ .type }}</a>
+          {{ else }}
+          <span class="border border-gold/40 text-gold/70 text-xs px-2 py-1 rounded font-body">{{ .type }}</span>
+          {{ end }}
+        </div>
+        <p class="font-heading font-bold text-cream text-lg mt-1">{{ .label }}</p>
+        <p class="font-body text-cream/60 text-sm mt-1">{{ .venue }} · {{ .city }}</p>
+      </div>
+      {{ end }}
+    </div>
+
+    {{ else }}
+    <!-- No shows fallback -->
+    <div class="text-center py-16 border border-gold/20 rounded-lg">
+      <p class="text-5xl mb-4" aria-hidden="true">🎩</p>
+      <p class="font-heading text-xl text-cream/70 mb-2">No public shows currently scheduled.</p>
+      <p class="font-body text-cream/50 text-sm mb-6">Interested in a private or corporate booking?</p>
+      <a href="#contact"
+         class="bg-amber hover:bg-gold text-brown font-bold text-xs uppercase tracking-widest px-6 py-3 rounded transition-colors inline-block">
+        Let's Make It Happen
+      </a>
+    </div>
+    {{ end }}
+
+  </div>
+</section>

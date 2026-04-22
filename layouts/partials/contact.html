@@ -1,0 +1,40 @@
+<section id="contact" class="bg-parchment text-brown py-24 px-6">
+  <div class="max-w-3xl mx-auto text-center">
+
+    <!-- Section header -->
+    <div class="mb-12">
+      <span class="stamp-label text-brown/60 border-brown/40">Open a New Case</span>
+      <div class="case-divider text-brown/30 mt-4"></div>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold text-brown mt-6">Let's Work Together</h2>
+      <p class="font-body text-brown/70 mt-4 max-w-xl mx-auto">
+        {{ .Params.contact_subheading }}
+      </p>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-10">
+      <p class="font-heading text-brown text-lg font-bold mb-2">Reach Out Directly</p>
+      <a href="mailto:{{ .Params.contact_email | default "hello@joshmeador.com" }}"
+         class="font-heading text-amber hover:text-gold font-bold text-3xl transition-colors">
+        {{ .Params.contact_email | default "hello@joshmeador.com" }}
+      </a>
+    </div>
+
+    <!-- Social icons -->
+    <div class="flex items-center justify-center gap-8">
+      <a href="{{ hugo.Data.social.instagram }}" aria-label="Instagram" class="text-brown/50 hover:text-amber transition-colors">
+        {{ partial "icons/instagram.html" (dict "class" "w-7 h-7") }}
+      </a>
+      <a href="{{ hugo.Data.social.youtube }}" aria-label="YouTube" class="text-brown/50 hover:text-amber transition-colors">
+        {{ partial "icons/youtube.html" (dict "class" "w-7 h-7" "polygonFill" "#F2E0C0") }}
+      </a>
+      <a href="{{ hugo.Data.social.facebook }}" aria-label="Facebook" class="text-brown/50 hover:text-amber transition-colors">
+        {{ partial "icons/facebook.html" (dict "class" "w-7 h-7") }}
+      </a>
+      <a href="{{ hugo.Data.social.linkedin }}" aria-label="LinkedIn" class="text-brown/50 hover:text-amber transition-colors">
+        {{ partial "icons/linkedin.html" (dict "class" "w-7 h-7") }}
+      </a>
+    </div>
+
+  </div>
+</section>

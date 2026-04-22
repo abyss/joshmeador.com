@@ -1,0 +1,39 @@
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-glow">
+
+  <!-- Watermark -->
+  <div class="hero-watermark select-none pointer-events-none" aria-hidden="true">🔍</div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+    <div class="mb-6">
+      <span class="stamp-label text-amber border-amber">{{ .Params.hero_stamp }}</span>
+    </div>
+
+    <h1 class="font-heading text-5xl md:text-7xl font-black text-cream leading-tight mb-6">
+      {{ .Params.hero_headline | markdownify }}
+    </h1>
+
+    <p class="font-body text-lg md:text-xl text-cream/70 max-w-2xl mx-auto mb-10 leading-relaxed">
+      {{ .Params.bio }}
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#contact"
+         class="bg-amber hover:bg-gold text-brown font-bold font-body text-sm uppercase tracking-widest px-8 py-4 rounded transition-colors shadow-lg">
+        {{ .Params.hero_cta_book }}
+      </a>
+      <a href="#expect"
+         class="border border-cream/40 hover:border-gold text-cream hover:text-gold font-body text-sm uppercase tracking-widest px-8 py-4 rounded transition-colors">
+        {{ .Params.hero_cta_explore }}
+      </a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="mt-20 flex flex-col items-center gap-2 text-cream/30 animate-bounce">
+      {{ partial "icons/chevron-down.html" (dict "class" "w-5 h-5") }}
+    </div>
+  </div>
+
+  <!-- Bottom fade -->
+  <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-espresso to-transparent pointer-events-none"></div>
+</section>

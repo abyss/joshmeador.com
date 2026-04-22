@@ -1,0 +1,83 @@
+{{ $private   := site.GetPage "/sections/private-parties" }}
+{{ $corporate := site.GetPage "/sections/corporate-events" }}
+{{ $theater   := site.GetPage "/sections/theater-stage" }}
+
+<section id="formats" class="bg-espresso text-cream py-24 px-6">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <span class="stamp-label text-amber/60 border-amber/40">The Case Files</span>
+      <div class="case-divider text-cream/20 mt-4"></div>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold text-cream mt-6">Show Formats</h2>
+      <p class="font-body text-cream/60 mt-4 max-w-xl mx-auto">
+        Every event is different. Every show is tailored. Here's how Josh works.
+      </p>
+    </div>
+
+    <!-- Format cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Private Parties -->
+      <div class="case-card bg-parchment text-brown rounded-lg overflow-hidden border border-gold/20">
+        <div class="bg-amber px-6 py-4 flex items-center gap-3">
+          <span class="text-2xl" aria-hidden="true">{{ $private.Params.icon }}</span>
+          <h3 class="font-heading text-lg font-bold text-brown">{{ $private.Title }}</h3>
+        </div>
+        <div class="p-6">
+          <p class="font-heading font-bold text-brown text-base leading-snug mb-3">{{ $private.Params.card_title }}</p>
+          <div class="font-body text-brown/70 text-sm leading-relaxed mb-6 [&>p]:mb-3">{{ $private.Content }}</div>
+          <ul class="font-body text-xs text-brown/60 space-y-1 mb-6">
+            {{ range $private.Params.bullets }}
+            <li class="flex items-center gap-2"><span class="text-amber">✦</span> {{ . }}</li>
+            {{ end }}
+          </ul>
+          <a href="#contact" class="block text-center border border-amber text-amber hover:bg-amber hover:text-brown font-bold text-xs uppercase tracking-widest px-4 py-3 rounded transition-colors">
+            {{ $private.Params.cta }}
+          </a>
+        </div>
+      </div>
+
+      <!-- Corporate Events -->
+      <div class="case-card bg-parchment text-brown rounded-lg overflow-hidden border border-gold/20 md:-mt-4 md:shadow-2xl">
+        <div class="bg-brown px-6 py-4 flex items-center gap-3">
+          <span class="text-2xl" aria-hidden="true">{{ $corporate.Params.icon }}</span>
+          <h3 class="font-heading text-lg font-bold text-cream">{{ $corporate.Title }}</h3>
+        </div>
+        <div class="p-6">
+          <p class="font-heading font-bold text-brown text-base leading-snug mb-3">{{ $corporate.Params.card_title }}</p>
+          <div class="font-body text-brown/70 text-sm leading-relaxed mb-6 [&>p]:mb-3">{{ $corporate.Content }}</div>
+          <ul class="font-body text-xs text-brown/60 space-y-1 mb-6">
+            {{ range $corporate.Params.bullets }}
+            <li class="flex items-center gap-2"><span class="text-amber">✦</span> {{ . }}</li>
+            {{ end }}
+          </ul>
+          <a href="#contact" class="block text-center bg-amber hover:bg-gold text-brown font-bold text-xs uppercase tracking-widest px-4 py-3 rounded transition-colors">
+            {{ $corporate.Params.cta }}
+          </a>
+        </div>
+      </div>
+
+      <!-- Theater & Stage -->
+      <div class="case-card bg-parchment text-brown rounded-lg overflow-hidden border border-gold/20">
+        <div class="bg-amber px-6 py-4 flex items-center gap-3">
+          <span class="text-2xl" aria-hidden="true">{{ $theater.Params.icon }}</span>
+          <h3 class="font-heading text-lg font-bold text-brown">{{ $theater.Title }}</h3>
+        </div>
+        <div class="p-6">
+          <p class="font-heading font-bold text-brown text-base leading-snug mb-3">{{ $theater.Params.card_title }}</p>
+          <div class="font-body text-brown/70 text-sm leading-relaxed mb-6 [&>p]:mb-3">{{ $theater.Content }}</div>
+          <ul class="font-body text-xs text-brown/60 space-y-1 mb-6">
+            {{ range $theater.Params.bullets }}
+            <li class="flex items-center gap-2"><span class="text-amber">✦</span> {{ . }}</li>
+            {{ end }}
+          </ul>
+          <a href="#contact" class="block text-center border border-amber text-amber hover:bg-amber hover:text-brown font-bold text-xs uppercase tracking-widest px-4 py-3 rounded transition-colors">
+            {{ $theater.Params.cta }}
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

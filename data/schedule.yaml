@@ -1,0 +1,15 @@
+- date: "April 22, 2026"
+  venue: "Playground Theater"
+  city: "Chicago, IL"
+  time: "7:00 PM"
+  type: "Public Show"
+  label: '"Totally Mental!" Show'
+  url: ""
+
+- date: "May 1, 2026"
+  venue: "Hubbard Inn"
+  city: "Chicago, IL"
+  time: "7:00 PM"
+  type: "Dinner Show"
+  label: '"Totally Mental!" Show'
+  url: ""
