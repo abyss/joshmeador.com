@@ -15,7 +15,7 @@
     <div class="mb-10">
       <p class="font-heading text-brown text-lg font-bold mb-2">Reach Out Directly</p>
       <a href="mailto:{{ .Params.contact_email | default "hello@joshmeador.com" }}"
-         class="font-heading text-amber hover:text-gold font-bold text-3xl transition-colors">
+         class="font-heading text-amber hover:text-gold font-bold text-[min(2.25rem,7.5vw)]/10 transition-colors">
         {{ .Params.contact_email | default "hello@joshmeador.com" }}
       </a>
     </div>
