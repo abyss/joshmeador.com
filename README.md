@@ -1,6 +1,6 @@
 # joshmeador.com
 
-Website for **Josh Meador**, Comedy Mentalist. Built and managed by [Mindreeder Consulting](https://mindreeder.com).
+Website for **Josh Meador**, Comedy Mentalist. Built and managed by [Mindreeder Consulting](https://consult.mindreeder.com).
 
 ---
 
@@ -98,4 +98,4 @@ Pushing to `main` triggers a GitHub Actions workflow (`.github/workflows/deploy.
 
 ---
 
-*This site was built and is managed by [Mindreeder Consulting](https://mindreeder.com).*
+*This site was built and is managed by [Mindreeder Consulting](https://consult.mindreeder.com).*
