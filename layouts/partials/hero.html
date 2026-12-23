@@ -9,21 +9,21 @@
       <span class="stamp-label text-amber border-amber">{{ .Params.hero_stamp }}</span>
     </div>
 
-    <h1 class="font-heading text-5xl md:text-7xl font-black text-cream leading-tight mb-6">
+    <h1 class="font-heading text-5xl md:text-7xl font-black text-cream leading-tight md:leading-none mb-6">
       {{ .Params.hero_headline | markdownify }}
     </h1>
 
-    <p class="font-body text-lg md:text-xl text-cream/70 max-w-2xl mx-auto mb-10 leading-relaxed">
+    <p class="font-body text-lg md:text-xl text-cream/70 max-w-2xl mx-auto mb-10 leading-relaxed md:leading-8">
       {{ .Params.bio }}
     </p>
 
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
       <a href="#contact"
-         class="bg-amber hover:bg-gold text-brown font-bold font-body text-sm uppercase tracking-widest px-8 py-4 rounded transition-colors shadow-lg">
+         class="bg-amber hover:bg-gold text-brown font-bold font-body text-sm uppercase tracking-widest px-8 py-4 rounded-sm transition-colors shadow-lg">
         {{ .Params.hero_cta_book }}
       </a>
       <a href="#expect"
-         class="border border-cream/40 hover:border-gold text-cream hover:text-gold font-body text-sm uppercase tracking-widest px-8 py-4 rounded transition-colors">
+         class="border border-cream/40 hover:border-gold text-cream hover:text-gold font-body text-sm uppercase tracking-widest px-8 py-4 rounded-sm transition-colors">
         {{ .Params.hero_cta_explore }}
       </a>
     </div>
@@ -35,5 +35,5 @@
   </div>
 
   <!-- Bottom fade -->
-  <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-espresso to-transparent pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-24 bg-linear-to-t/srgb from-espresso to-transparent pointer-events-none"></div>
 </section>

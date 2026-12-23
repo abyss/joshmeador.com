@@ -2,3 +2,6 @@ baseURL = "https://joshmeador.com/"
 title = "Josh Meador — Comedy Mentalist"
 locale = "en-us"
 disableKinds = ["taxonomy", "term", "section"]
+
+[security.exec]
+  allow = ["^node$", "^tailwindcss$"]

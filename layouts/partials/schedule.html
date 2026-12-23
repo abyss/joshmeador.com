@@ -31,9 +31,9 @@
             <td class="px-6 py-4 font-body text-cream/70">{{ .venue }} · {{ .city }} · {{ .time }}</td>
             <td class="px-6 py-4">
               {{ if .url }}
-              <a href="{{ .url }}" class="border border-amber text-amber hover:bg-amber hover:text-brown text-xs px-2 py-1 rounded font-body transition-colors inline-block">{{ .type }}</a>
+              <a href="{{ .url }}" class="border border-amber text-amber hover:bg-amber hover:text-brown text-xs px-2 py-1 rounded-sm font-body transition-colors inline-block">{{ .type }}</a>
               {{ else }}
-              <span class="border border-gold/40 text-gold/70 text-xs px-2 py-1 rounded font-body">{{ .type }}</span>
+              <span class="border border-gold/40 text-gold/70 text-xs px-2 py-1 rounded-sm font-body">{{ .type }}</span>
               {{ end }}
             </td>
           </tr>
@@ -49,9 +49,9 @@
         <div class="flex items-center justify-between mb-1">
           <p class="font-accent italic text-amber/70 text-xs uppercase tracking-widest">{{ .date }} · {{ .time }}</p>
           {{ if .url }}
-          <a href="{{ .url }}" class="border border-amber text-amber hover:bg-amber hover:text-brown text-xs px-2 py-1 rounded font-body transition-colors">{{ .type }}</a>
+          <a href="{{ .url }}" class="border border-amber text-amber hover:bg-amber hover:text-brown text-xs px-2 py-1 rounded-sm font-body transition-colors">{{ .type }}</a>
           {{ else }}
-          <span class="border border-gold/40 text-gold/70 text-xs px-2 py-1 rounded font-body">{{ .type }}</span>
+          <span class="border border-gold/40 text-gold/70 text-xs px-2 py-1 rounded-sm font-body">{{ .type }}</span>
           {{ end }}
         </div>
         <p class="font-heading font-bold text-cream text-lg mt-1">{{ .label }}</p>
@@ -67,7 +67,7 @@
       <p class="font-heading text-xl text-cream/70 mb-2">No public shows currently scheduled.</p>
       <p class="font-body text-cream/50 text-sm mb-6">Interested in a private or corporate booking?</p>
       <a href="#contact"
-         class="bg-amber hover:bg-gold text-brown font-bold text-xs uppercase tracking-widest px-6 py-3 rounded transition-colors inline-block">
+         class="bg-amber hover:bg-gold text-brown font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-sm transition-colors inline-block">
         Let's Make It Happen
       </a>
     </div>

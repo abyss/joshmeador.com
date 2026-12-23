@@ -7,7 +7,7 @@ Website for **Josh Meador**, Comedy Mentalist. Built and managed by [Mindreeder 
 ## Tech Stack
 
 - **[Hugo](https://gohugo.io)** — static site generator
-- **[Tailwind CSS](https://tailwindcss.com)** — styling via CDN (no build step required)
+- **[Tailwind CSS](https://tailwindcss.com)** — styling, built by Hugo (needs [Node.js](https://nodejs.org/))
 - **[GitHub Pages](https://pages.github.com)** — hosting, deployed automatically on push to `main`
 
 ---
@@ -73,9 +73,10 @@ Short strings (headlines, subheadings, email address, URLs) live in `content/_in
 
 ## Local Development
 
-Requires [Hugo](https://gohugo.io/installation/) (extended edition, v0.160+).
+Requires [Hugo](https://gohugo.io/installation/) (extended edition, v0.160+) and [Node.js](https://nodejs.org/).
 
 ```bash
+npm install
 hugo server
 ```
 

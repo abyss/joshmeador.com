@@ -14,7 +14,7 @@
     <!-- Review cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {{ range hugo.Data.reviews }}
-      <div class="case-card bg-espresso/80 backdrop-blur rounded-lg p-8 border border-gold/20 flex flex-col">
+      <div class="case-card bg-espresso/80 backdrop-blur-sm rounded-lg p-8 border border-gold/20 flex flex-col">
 
         <!-- Quote mark -->
         <div class="quote-mark text-cream font-heading leading-none mb-2" aria-hidden="true">&ldquo;</div>
@@ -42,7 +42,7 @@
     <!-- Google reviews link -->
     <div class="text-center mt-12">
       <a href="{{ .Params.google_reviews_url }}" target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center gap-2 border border-cream/30 hover:border-cream text-cream/70 hover:text-cream font-body text-sm uppercase tracking-widest px-6 py-3 rounded transition-colors">
+         class="inline-flex items-center gap-2 border border-cream/30 hover:border-cream text-cream/70 hover:text-cream font-body text-sm uppercase tracking-widest px-6 py-3 rounded-sm transition-colors">
       {{ partial "icons/google.html" (dict "class" "w-4 h-4") }}
         Read All Reviews on Google
       </a>
