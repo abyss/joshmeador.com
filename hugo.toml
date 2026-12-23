@@ -1,4 +1,4 @@
 baseURL = "https://joshmeador.com/"
 title = "Josh Meador — Comedy Mentalist"
-languageCode = "en-us"
+locale = "en-us"
 disableKinds = ["taxonomy", "term", "section"]
