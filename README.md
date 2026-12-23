@@ -71,6 +71,23 @@ Short strings (headlines, subheadings, email address, URLs) live in `content/_in
 
 ---
 
+## Link Preview Image
+
+`static/og-image.png` (1200×630) is the image that appears when someone shares the site. It is a screenshot of `design/og-preview.html`. After you edit that page, make the image again. This needs Python 3 and [playwright-cli](https://github.com/microsoft/playwright-cli).
+
+Run these commands from the repository root:
+
+```bash
+python3 -m http.server 8642 --bind 127.0.0.1 --directory design &
+playwright-cli open http://127.0.0.1:8642/og-preview.html
+playwright-cli resize 1200 630
+playwright-cli run-code "async page => { await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: 'static/og-image.png' }); }"
+playwright-cli close
+kill %1
+```
+
+---
+
 ## Local Development
 
 Requires [Hugo](https://gohugo.io/installation/) (extended edition, v0.173.0, the version that the deploy workflow uses) and [Node.js](https://nodejs.org/).

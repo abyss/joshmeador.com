@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Link preview image</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IM+Fell+English&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      text-align: center;
+      color: #F5E6C8;
+      background: radial-gradient(ellipse at center, #3d1f0a 0%, #1C0F0A 65%, #0d0704 100%);
+    }
+    .frame { position: absolute; inset: 28px; border: 2px solid rgba(212, 168, 67, 0.35); }
+    .stamp {
+      font: 30px 'IM Fell English', serif;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #C4793A;
+      border: 2px solid #C4793A;
+      padding: 6px 24px;
+      transform: rotate(-1deg);
+    }
+    h1 { font: 900 90px/1.08 'Playfair Display', serif; }
+    .name { display: flex; align-items: center; gap: 22px; font: 700 46px 'Playfair Display', serif; color: #D4A843; }
+    .name svg { width: 62px; height: 62px; }
+  </style>
+</head>
+<body>
+  <div class="frame"></div>
+  <p class="stamp">Licensed to Baffle</p>
+  <h1>He Already Knows<br>What You’re Thinking.</h1>
+  <div class="name">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M19 19l7 7" stroke="#C4793A" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="13.5" cy="13.5" r="8" fill="none" stroke="#D4A843" stroke-width="3.5"/>
+    </svg>
+    <p>Josh Meador — Comedy Mentalist</p>
+  </div>
+</body>
+</html>
