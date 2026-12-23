@@ -73,7 +73,7 @@ Short strings (headlines, subheadings, email address, URLs) live in `content/_in
 
 ## Local Development
 
-Requires [Hugo](https://gohugo.io/installation/) (extended edition, v0.160+) and [Node.js](https://nodejs.org/).
+Requires [Hugo](https://gohugo.io/installation/) (extended edition, v0.173.0, the version that the deploy workflow uses) and [Node.js](https://nodejs.org/).
 
 ```bash
 npm install
