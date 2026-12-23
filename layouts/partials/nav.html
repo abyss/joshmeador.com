@@ -37,23 +37,43 @@
     </ul>
 
     <!-- Mobile hamburger -->
-    <button id="nav-toggle" class="md:hidden text-cream/70 hover:text-gold transition-colors" aria-label="Toggle menu">
+    <button id="nav-toggle" class="md:hidden text-cream/70 hover:text-gold transition-colors" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
       {{ partial "icons/hamburger.html" (dict "class" "w-6 h-6") }}
     </button>
   </div>
 
   <!-- Mobile dropdown -->
   <div id="mobile-menu" class="flex-col gap-0 md:hidden border-t border-gold/20">
-    <a href="#expect"   class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10" onclick="document.getElementById('mobile-menu').classList.remove('open')">What to Expect</a>
-    <a href="#formats"  class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10" onclick="document.getElementById('mobile-menu').classList.remove('open')">Shows</a>
-    <a href="#reviews"  class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10" onclick="document.getElementById('mobile-menu').classList.remove('open')">Reviews</a>
-    <a href="#schedule" class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10" onclick="document.getElementById('mobile-menu').classList.remove('open')">Schedule</a>
-    <a href="#contact"  class="block px-6 py-3 text-amber font-bold hover:text-gold transition-colors text-sm uppercase tracking-widest"                                     onclick="document.getElementById('mobile-menu').classList.remove('open')">Book Now</a>
+    <a href="#expect"   class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10">What to Expect</a>
+    <a href="#formats"  class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10">Shows</a>
+    <a href="#reviews"  class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10">Reviews</a>
+    <a href="#schedule" class="block px-6 py-3 text-cream/70 hover:text-gold hover:bg-brown/50 transition-colors text-sm uppercase tracking-widest border-b border-gold/10">Schedule</a>
+    <a href="#contact"  class="block px-6 py-3 text-amber font-bold hover:text-gold transition-colors text-sm uppercase tracking-widest">Book Now</a>
   </div>
 </nav>
 
 <script>
-  document.getElementById('nav-toggle').addEventListener('click', function() {
-    document.getElementById('mobile-menu').classList.toggle('open');
-  });
+  (function () {
+    var toggle = document.getElementById('nav-toggle');
+    var menu = document.getElementById('mobile-menu');
+
+    function setOpen(open) {
+      menu.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+    }
+
+    toggle.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !menu.classList.contains('open')) return;
+      setOpen(false);
+      toggle.focus();
+    });
+
+    // Close the menu at desktop width, where the toggle is hidden (Tailwind md).
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', function (e) {
+      if (e.matches) setOpen(false);
+    });
+  })();
 </script>
