@@ -30,7 +30,7 @@ Edit `data/schedule.yaml`. Each entry:
   url: ""        # add a ticket URL to make the type badge a clickable link
 ```
 
-Remove the entry when a show has passed. Leave `url` empty if there are no tickets to link.
+Remove the entry when a show has passed. When no shows remain, leave `[]` in the file; the page then says that none are scheduled. Leave `url` empty if there are no tickets to link.
 
 ### Client Reviews
 
