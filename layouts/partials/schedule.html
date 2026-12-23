@@ -6,9 +6,11 @@
       <span class="stamp-label text-gold/60 border-gold/40">Surveillance Log</span>
       <div class="case-divider text-cream/20 mt-4"></div>
       <h2 class="font-heading text-4xl md:text-5xl font-bold text-cream mt-6">Catch Josh Live</h2>
+      {{ if hugo.Data.schedule }}
       <p class="font-body text-cream/60 mt-4 max-w-xl mx-auto">
         {{ .Params.schedule_subheading }}
       </p>
+      {{ end }}
     </div>
 
     {{ if hugo.Data.schedule }}
