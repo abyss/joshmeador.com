@@ -161,3 +161,16 @@
   transform: translateY(-4px);
   box-shadow: 0 12px 32px rgba(0,0,0,0.25);
 }
+
+/* Unlayered and !important: overrides animations, transitions, and smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
